@@ -1,5 +1,5 @@
 <section id="subunits" class="flex-row flex-wrap pt-20 pb-50">
-  <h2 class="my-1 mx-0 justify-center items-center flex font-medium text-5xl [-webkit-text-stroke:0.2px_black] font-bodoni italic text-pink-600 pb-3">Subunits</h2>
+  <h2 class="my-1 mx-0 justify-center items-center flex font-medium text-5xl [-webkit-text-stroke:0.2px_black] font-bodoni italic text-[#AC1554] pb-3">Subunits</h2>
 
   <ul id="subunits" class="flex flex-row flex-wrap items-center gap-4 justify-center mx-40 pb-10">
     @for (subunit of subunits; track subunit.id) {
@@ -8,7 +8,7 @@
           type="button"
           (click)="onSelectSubunit(subunit.id)"
           class="rounded-md py-2 px-3 font-bodoni italic text-l"
-          [class.bg-pink-600]="selectedSubunitId === subunit.id"
+          [class.bg-[#AC1554]]="selectedSubunitId === subunit.id"
           [class.text-white]="selectedSubunitId === subunit.id"
         >
           {{ subunit.name }}
