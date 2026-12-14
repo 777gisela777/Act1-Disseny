@@ -1,15 +1,13 @@
-<section class="rounded-2xl bg-white/50 p-6 shadow-lg backdrop-blur-sm mx-40">
-    <h2 id="subMembers-heading" class="text-center">
+<section class="mx-auto w-[calc(100%-2rem)] max-w-5xl rounded-2xl bg-white/50 p-4 shadow-lg backdrop-blur-sm md:w-full md:p-6">
+  <h2 id="subMembers-heading" class="text-center">
     @if (logo()) {
-      <img class="mx-auto block max-w-100 max-h-[150px]" [src]="logo()" [alt]="name() + ' logo'">
+      <img class="mx-auto block h-auto max-h-[150px] max-w-[min(100%,400px)]" [src]="logo()" [alt]="name() + ' logo'">
     } @else {
       {{ name() }}
     }
   </h2>
-  <h3 [style.color]="'#AC1554'" class="text-4xl justify-center items-center flex rounded-md py-2 px-3 font-bodoni italic font-medium [-webkit-text-stroke:0.2px_black]">Members</h3>
-  <button (click)="toggleView()"
-  class="rounded-md py-2 px-3 font-bodoni italic text-l bg-[#AC1554] text-white block mx-auto my-1"
-  >
+  <h3 [style.color]="'#AC1554'" class="flex items-center justify-center rounded-md px-3 py-2 font-bodoni text-3xl font-medium italic [-webkit-text-stroke:0.2px_black] md:text-4xl">Members</h3>
+  <button (click)="toggleView()" class="mx-auto my-1 block min-h-11 rounded-md bg-[#AC1554] px-3 py-2 font-bodoni text-base italic text-white">
     @if (view === 'idols') {
       View seiyuus
     } @else {
@@ -17,54 +15,30 @@
     }
   </button>
   @if (view === 'idols') {
-    <ul class="flex flex-wrap justify-center gap-4 mx-auto max-w-5xl p-0">
+    <ul class="mx-auto grid max-w-5xl list-none grid-cols-[repeat(auto-fit,minmax(140px,1fr))] justify-items-center gap-4 p-0">
     @for (idol of idols; track idol.id) {
-        <li class="flex-[0_1_12rem]">
-          <h4 [style.color]="'#AC1554'" class="h-[3.6rem] flex items-end leading-[1.2] text-center text-2xl justify-center rounded-md font-bodoni italic font-medium [-webkit-text-stroke:0.2px_black] my-1">{{ idol.name }}</h4>
-          <div [style.border-color]="'#AC1554'" class="bg-white border-2 border-solid rounded-[50%] box-border flex items-center justify-center overflow-hidden w-[200px] h-[200px] mx-auto">
-            <img [src]="idol.img" [alt]="idol.name + ' picture'" class="w-full h-full object-cover object-center">
+        <li class="w-full max-w-48">
+          <h4 [style.color]="'#AC1554'" class="my-1 flex h-[3.6rem] items-end justify-center rounded-md text-center font-bodoni text-2xl font-medium leading-[1.2] italic [-webkit-text-stroke:0.2px_black]">{{ idol.name }}</h4>
+          <div [style.border-color]="'#AC1554'" class="mx-auto flex aspect-square w-full max-w-[200px] items-center justify-center overflow-hidden rounded-full border-2 border-solid bg-white">
+            <img [src]="idol.img" [alt]="idol.name + ' picture'" class="h-full w-full object-cover object-center">
           </div>
         </li>
       } @empty {
-        <li class="font-bodoni italic text-xl">No idols found</li>
+        <li class="font-bodoni text-xl italic">No idols found</li>
       }
     </ul>
   } @else {
-    <ul class="flex flex-wrap justify-center gap-4 mx-auto max-w-5xl p-0">
+    <ul class="mx-auto grid max-w-5xl list-none grid-cols-[repeat(auto-fit,minmax(140px,1fr))] justify-items-center gap-4 p-0">
       @for (seiyuu of seiyuus; track seiyuu.id) {
-        <li>
-          <h4 [style.color]="'#AC1554'" class="h-[3.6rem] flex items-end leading-[1.2] text-center text-2xl justify-center rounded-md font-bodoni italic font-medium [-webkit-text-stroke:0.2px_black] my-1">{{ seiyuu.name }}</h4>
-          <div [style.border-color]="'#AC1554'" class="bg-white border-2 border-solid rounded-[50%] box-border flex items-center justify-center overflow-hidden w-[200px] max-h-[500px] mx-auto">
-            <img [src]="seiyuu.img" [alt]="seiyuu.name + ' picture'" class="w-full h-full object-cover object-center">
+        <li class="w-full max-w-48">
+          <h4 [style.color]="'#AC1554'" class="my-1 flex h-[3.6rem] items-end justify-center rounded-md text-center font-bodoni text-2xl font-medium leading-[1.2] italic [-webkit-text-stroke:0.2px_black]">{{ seiyuu.name }}</h4>
+          <div [style.border-color]="'#AC1554'" class="mx-auto flex aspect-square w-full max-w-[200px] items-center justify-center overflow-hidden rounded-full border-2 border-solid bg-white">
+            <img [src]="seiyuu.img" [alt]="seiyuu.name + ' picture'" class="h-full w-full object-cover object-center">
           </div>
         </li>
       } @empty {
-        <li class="font-bodoni italic text-xl">No seiyuus found</li>
+        <li class="font-bodoni text-xl italic">No seiyuus found</li>
       }
     </ul>
   }
-  <!--div class="m-10 ">
-    <hr class="my-8 border-t-2 border-[#AC1554]">
-    @if (view === 'idols') {
-      <h3 [style.color]="'#AC1554'" class="text-4xl justify-center items-center flex rounded-md py-2 px-3 font-bodoni italic font-medium [-webkit-text-stroke:0.2px_black] my-2">Featured song</h3>
-    } @else {
-      <h3 [style.color]="'#AC1554'" class="text-4xl justify-center items-center flex rounded-md py-2 px-3 font-bodoni italic font-medium [-webkit-text-stroke:0.2px_black] my-2">Featured video</h3>
-    }
-    @if (videoId) {
-      <div class="justify-center flex">
-        <iframe
-          width="560"
-          height="315"
-          [src]="videoUrl"
-          referrerpolicy="strict-origin-when-cross-origin"
-          [title]="view === 'idols' ? 'Idol group song' : 'Seiyuu group video'"
-          frameborder="0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen>
-        </iframe>
-      </div>
-    } @else {
-      <p class="font-bodoni italic text-xl">No video available</p>
-    }
-  </div-->
 </section>

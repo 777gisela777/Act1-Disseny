@@ -1,13 +1,13 @@
-<section id="subunits" class="flex-row flex-wrap pt-20 pb-50">
-  <h2 class="my-1 mx-0 justify-center items-center flex font-medium text-5xl [-webkit-text-stroke:0.2px_black] font-bodoni italic text-[#AC1554] pb-3">Subunits</h2>
+<section id="subunits" class="w-full px-4 pt-20 pb-16 md:px-8">
+  <h2 class="mb-6 flex items-center justify-center text-4xl font-medium italic text-[#AC1554] font-bodoni [-webkit-text-stroke:0.2px_black] md:text-5xl">Subunits</h2>
 
-  <ul id="subunits" class="flex flex-row flex-wrap items-center gap-4 justify-center mx-40 pb-10">
+  <ul id="subunits-list" class="mx-auto mb-8 flex max-w-5xl flex-wrap items-center justify-center gap-2 p-1 md:gap-4">
     @for (subunit of subunits; track subunit.id) {
       <li>
         <button
           type="button"
           (click)="onSelectSubunit(subunit.id)"
-          class="rounded-md py-2 px-3 font-bodoni italic text-l"
+          class="min-h-11 rounded-md px-3 py-2 font-bodoni text-base italic"
           [class.bg-[#AC1554]]="selectedSubunitId === subunit.id"
           [class.text-white]="selectedSubunitId === subunit.id"
         >
@@ -21,13 +21,11 @@
     <app-subMembers
       [name]="selectedSubunit.name"
       [logo]="selectedSubunit.logo"
-      //[song]="selectedSubunit.song"
-      //[video]="selectedSubunit.video"
       [color]="selectedSubunit.color"
     />
   } @else {
-    <div class="mx-40 rounded-2xl bg-white/50 p-6 text-center shadow-lg backdrop-blur-sm">
-      <p class="font-bodoni italic text-xl">Select a subunit too see its members.</p>
+    <div class="mx-auto max-w-3xl rounded-2xl bg-white/50 p-4 text-center shadow-lg backdrop-blur-sm md:p-6">
+      <p class="font-bodoni text-xl italic">Select a subunit to see its members.</p>
     </div>
   }
 </section>

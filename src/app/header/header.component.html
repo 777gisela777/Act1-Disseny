@@ -1,14 +1,16 @@
-<header class="sticky top-0 z-50 bg-pink-300 flex justify-center items-center py-1 font-bodoni italic font-medium">
-      <nav>
-        <ul class="flex p-1 m-1">
-          <li class="mx-5"><a routerLink="/"><img src="assets/img/love-live-logo.svg" alt="Love Live logo" width="80" height="14" class="w-20 my-1"></a></li>
-          <!--li class="mx-5"><a routerLink="/video">Random video</a></li-->
-          <li class="mx-5"><a routerLink="/groups">Groups</a></li>
-          <li class="mx-5"><a routerLink="/subunits">Subunits</a></li>
-          <li class="mx-5"><a routerLink="/gallery">Gallery</a></li>
-          <li class="mx-5"><a routerLink="/videoplayer">Video player</a></li>
-          <li class="mx-5"><a routerLink="/audioplayer">Audio player</a></li>
-
-        </ul>
-      </nav>
+<header class="sticky top-0 z-50 w-full bg-pink-300 font-bodoni font-medium italic">
+  <nav class="mx-auto w-full max-w-7xl px-2 md:px-4" aria-label="Main navigation">
+    <ul class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 py-1 text-sm md:gap-x-5 md:text-base">
+      <li class="flex items-center">
+        <a routerLink="/" aria-label="Home" class="flex min-h-11 items-center">
+          <img src="assets/img/love-live-logo.svg" alt="Love Live logo" width="80" height="14" class="h-auto w-16 md:w-20">
+        </a>
+      </li>
+      <li><a routerLink="/groups" class="flex min-h-11 items-center px-1 md:px-2">Groups</a></li>
+      <li><a routerLink="/subunits" class="flex min-h-11 items-center px-1 md:px-2">Subunits</a></li>
+      <li><a routerLink="/gallery" class="flex min-h-11 items-center px-1 md:px-2">Gallery</a></li>
+      <li><a routerLink="/videoplayer" class="flex min-h-11 items-center px-1 md:px-2">Video player</a></li>
+      <li><a routerLink="/audioplayer" class="flex min-h-11 items-center px-1 md:px-2">Audio player</a></li>
+    </ul>
+  </nav>
 </header>
