@@ -14,13 +14,13 @@ type View = 'idols' | 'seiyuus';
 export class IdolsComponent {
   name = input.required<string>();
   logo = input('');
-  song = input.required<string>();
-  video = input.required<string>();
+  //song = input.required<string>();
+  //video = input.required<string>();
   view: View = 'idols';
   color = input.required<string>();
-  private sanitizer = inject(DomSanitizer);
+  //private sanitizer = inject(DomSanitizer);
 
-  get videoId(): string {
+  /*get videoId(): string {
     return this.view === 'idols' ? this.song() : this.video();
   }
 
@@ -28,7 +28,7 @@ export class IdolsComponent {
     return this.sanitizer.bypassSecurityTrustResourceUrl(
       `https://www.youtube.com/embed/${this.videoId}?enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}`,
     );
-  }
+  }*/
 
   get idols() {
     return IDOLS.filter((idol) => idol.mainGroup === this.name());

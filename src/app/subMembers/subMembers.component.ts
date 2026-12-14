@@ -16,12 +16,12 @@ export class SubunitComponent {
     name = input.required<string>();
     logo = input('');
     view: View = 'idols';
-    song = input.required<string>();
-    video = input.required<string>();
+    //song = input.required<string>();
+    //video = input.required<string>();
     color = input.required<string>();
     private sanitizer = inject(DomSanitizer);
 
-      get videoId(): string {
+      /*get videoId(): string {
         return this.view === 'idols' ? this.song() : this.video();
       }
 
@@ -29,7 +29,7 @@ export class SubunitComponent {
         return this.sanitizer.bypassSecurityTrustResourceUrl(
           `https://www.youtube.com/embed/${this.videoId}?enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}`,
         );
-      }
+      }*/
 
       belongsToSubunit(subunits: string): boolean {
         return subunits.split(',').some((subunit) => subunit.trim() === this.name());

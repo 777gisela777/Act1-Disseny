@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { GroupsComponent } from './groups/groups.component';
-import { VideoComponent } from './video/video.component';
+//import { VideoComponent } from './video/video.component';
 import { SubunitsComponent } from './subunits/subunits.component';
 import { HomeComponent } from './home/home.component'
 import { GalleryComponent } from './gallery/gallery.component';
@@ -13,10 +13,10 @@ export const routes: Routes = [
         component: HomeComponent,
         pathMatch: 'full'
     },
-    {
+    /*{
         path: 'video',
         component: VideoComponent
-    },
+    },*/
     {
         path: 'groups',
         component: GroupsComponent
