@@ -1,4 +1,4 @@
-import { Component, inject, input } from '@angular/core';
+import { Component, inject, input, output } from '@angular/core';
 import { IDOLS } from '../idols';
 import { SEIYUUS } from '../seiyuus';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
@@ -18,6 +18,7 @@ export class IdolsComponent {
   //video = input.required<string>();
   view: View = 'idols';
   color = input.required<string>();
+  selectedIdol = output<string>();
   //private sanitizer = inject(DomSanitizer);
 
   /*get videoId(): string {
@@ -40,5 +41,9 @@ export class IdolsComponent {
 
   toggleView() {
     this.view = this.view === 'idols' ? 'seiyuus' : 'idols';
+  }
+
+  selectIdol(name: string) {
+    this.selectedIdol.emit(name);
   }
 }

@@ -4,3 +4,22 @@
   --font-bodoni: "Bodoni MT", Didot, "Didot LT STD", "Hoefler Text",
     Baskerville, "Baskerville Old Face", Georgia, serif;
 }
+
+.galeria {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 900px) {
+  .galeria {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .galeria {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

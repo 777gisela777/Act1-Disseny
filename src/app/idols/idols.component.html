@@ -1,7 +1,7 @@
-<section class="rounded-2xl bg-white/50 p-6 shadow-lg backdrop-blur-sm mx-40">
+<section class="mx-auto w-full max-w-5xl rounded-2xl bg-white/50 p-4 shadow-lg backdrop-blur-sm sm:p-6">
     <h2 id="subMembers-heading" class="text-center">
     @if (logo()) {
-      <img class="mx-auto block max-w-100 max-h-[150px]" [src]="logo()" [alt]="name() + ' logo'">
+      <img class="mx-auto block w-full max-w-[120px] sm:max-w-[160px] md:max-w-[200px] lg:max-w-[240px] max-h-[80px] sm:max-h-[100px] md:max-h-[130px] lg:max-h-[150px] object-contain" [src]="logo()" [alt]="name() + ' logo'">
     } @else {
       {{ name() }}
     }
@@ -24,6 +24,9 @@
           <div [style.border-color]="'#AC1554'" class="bg-white border-2 border-solid rounded-[50%] box-border flex items-center justify-center overflow-hidden w-[200px] h-[200px] mx-auto">
             <img [src]="idol.img" [alt]="idol.name + ' picture'" class="w-full h-full object-cover object-center">
           </div>
+          <button type="button" (click)="selectIdol(idol.name)" class="rounded-md py-2 px-3 font-bodoni italic text-l bg-[#AC1554] text-white block mx-auto my-1">
+            Select
+          </button>
         </li>
       } @empty {
         <li class="font-bodoni italic text-xl">No idols found</li>

@@ -12,6 +12,7 @@ import { GROUPS } from '../groups';
 export class GroupsComponent {
   groups = GROUPS;
   selectedGroupId?: number;
+  selectedIdolName = '';
 
   get selectedGroup() {
     return this.groups.find((group) => group.id === this.selectedGroupId);
@@ -19,5 +20,10 @@ export class GroupsComponent {
 
   onSelectGroup(id: number) {
     this.selectedGroupId = id;
+  }
+
+  onIdolSelected(name: string) {
+    this.selectedIdolName = name;
+    window.alert(`${name} selected!`);
   }
 }
